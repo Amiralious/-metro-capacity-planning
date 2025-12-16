@@ -1,24 +1,24 @@
-# Ridership Analysis and Train Capacity Planning
+# Ridership Analysis and Metro Capacity Planning
 
 ## Project Overview
-This project focuses on predicting train ridership patterns and estimating the required train capacity during the COVID-19 period. The study is based on real-world ridership data from Toronto and aims to support data-driven capacity planning under changing travel behaviors.
+This project focuses on analyzing and predicting metro ridership patterns to support efficient metro capacity planning. The study is based on real-world public transportation data from Toronto and investigates changes in travel behavior during the COVID-19 period.
 
-Each train has an approximate capacity of 600 passengers, and the ultimate goal is to estimate how many trains are required for different stations, time periods, and conditions.
+Each metro train has an estimated capacity of approximately 600 passengers. By predicting ridership, the project aims to estimate the number of metro trains required for different stations, corridors, and time periods.
 
 ---
 
 ## Problem Statement
-The COVID-19 pandemic significantly altered public transportation usage patterns. Accurate demand forecasting became critical to avoid both under-capacity (overcrowding) and over-capacity (resource waste).
+Public transportation systems experienced significant uncertainty during the COVID-19 pandemic. Metro ridership patterns changed due to lockdowns, remote work, and public health restrictions.
 
-This project develops machine learning models to:
-- Predict passenger ridership
-- Translate predicted ridership into required train capacity
-- Analyze how temporal, spatial, and contextual factors affect demand
+The goal of this project is to build predictive models that:
+- Forecast metro passenger ridership under different conditions
+- Translate ridership predictions into required metro capacity
+- Support data-driven operational planning decisions
 
 ---
 
 ## Dataset Description
-The dataset contains historical ridership records with the following key features:
+The dataset contains historical metro ridership records with the following key features:
 
 - Year
 - Month
@@ -27,59 +27,55 @@ The dataset contains historical ridership records with the following key feature
 - Corridor
 - Station
 - Period (AM Peak, Midday, PM Peak, Evening, Weekend/Holiday)
-- Workday (Working day or not)
+- Workday (working day indicator)
 - COVID-19 indicator
-- Number of Trains (historical, not necessarily optimal)
-- Ridership (target variable)
+- Ridership (number of passengers)
+- Number of Metro Trains (historical value, not necessarily optimal)
 
-Note: The `Number of Trains` feature is **not used** as an input feature for prediction.
+Important notes:
+- `Ridership` is the target variable.
+- `Year` and `Number of Metro Trains` are NOT used as input features for model training.
 
 ---
 
 ## Prediction Tasks
-The project is structured around three prediction scenarios:
+This project addresses three prediction scenarios:
 
 ### Task 1: No Historical Information
-Predict ridership using only features of the same time window.
+Predict ridership using only information from the same time window.
 - No access to previous ridership values
-- Year and number of trains are excluded
+- `Year` and number of metro trains are excluded
 
 ### Task 2: One-Week-Ahead Prediction
 Predict ridership one week in advance.
-- Allowed to use previous time windows
-- Year and number of trains are excluded
+- Previous time windows are allowed
+- `Year` and number of metro trains are excluded
 
 ### Task 3: Next-Day Prediction
-Predict ridership for the next day for more precise capacity allocation.
-- Uses recent historical patterns
-- Year and number of trains are excluded
+Predict ridership for the next day for more accurate metro capacity allocation.
+- Uses recent historical data
+- `Year` and number of metro trains are excluded
 
 ---
 
 ## Methodology
-The workflow of the project includes:
-
+The project workflow includes:
 - Exploratory Data Analysis (EDA)
+- Data preprocessing and cleaning
 - Feature engineering
-  - Cyclical encoding for days and weeks
-  - Categorical encoding using One-Hot Encoding
 - Feature importance analysis
-  - Correlation analysis
-  - Mutual Information
-  - Random Forest feature importance
-- Time-series aware train-test splitting
-- Model training and evaluation
+- Time-aware train-test splitting
+- Machine learning model development
 
-Baseline and advanced models may include:
+Baseline and advanced models include:
 - Linear Regression
 - Random Forest Regressor
-- Gradient Boosting methods
+- Gradient Boosting-based models
 
 ---
 
 ## Evaluation Metrics
-All models are evaluated using the following metrics:
-
+Models are evaluated using:
 - R² Score
 - RMSE (Root Mean Squared Error)
 - RMAE (Relative Mean Absolute Error)
@@ -87,15 +83,16 @@ All models are evaluated using the following metrics:
 
 ---
 
-## Repository Structure
+## How to Run
 ```text
-ridership/
-│
-├── data/
-│   └── Ridership.csv
-│
-├── notebooks/
-│   └── Preprocessing.ipynb
-│
-├── README.md
-└── requirements.txt
+1. Clone the repository from GitHub to your local machine:
+   git clone https://github.com/Amiralious/metro-capacity-planning.git
+
+2. Move into the project directory:
+   cd metro-capacity-planning
+
+3. Install the required dependencies:
+   pip install -r requirements.txt
+
+4. Run the preprocessing and analysis notebook:
+   jupyter notebook notebooks/Preprocessing.ipynb
